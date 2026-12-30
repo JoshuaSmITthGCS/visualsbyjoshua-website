@@ -105,7 +105,7 @@
         <h1 class="hero-title">DMV Portrait Photographer</h1>
         <p class="hero-subtitle">Headshots, senior portraits, and personal branding sessions across DC, Maryland, and Virginia.</p>
         <div class="hero-actions">
-          <a title="Request DMV portrait availability" href="/index.html?location=dmv#contact" class="btn btn-accent">Check Availability</a>
+          <a title="Request DMV portrait availability" href="/?service=portrait&location=dmv#contact" class="btn btn-accent">Check Availability</a>
           <a title="View DMV photography pricing" href="/blog/photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
@@ -232,36 +232,12 @@
         <h2>Ready for DMV portraits?</h2>
         <p>Share your location and preferred dates to get started.</p>
         <div class="cta-actions">
-          <a title="Request DMV portrait availability" href="/index.html?location=dmv#contact" class="btn btn-accent">Check Availability</a>
+          <a title="Request DMV portrait availability" href="/?service=portrait&location=dmv#contact" class="btn btn-accent">Check Availability</a>
           <a title="View DMV photography pricing" href="/blog/photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -308,7 +284,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>

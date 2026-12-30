@@ -211,7 +211,7 @@
         <p class="hero-subtitle">Portraits, graduations, headshots, couples sessions, and event photography across the Washington region with clean direction and fast delivery.</p>
         <p class="hero-subtitle" style="opacity: 0.9;">Sessions across DC, Maryland, and Virginia start at $300 for portraits and $175 for headshots, by request.</p>
         <div class="hero-actions">
-          <a title="Request DMV photography availability" href="/index.html?location=dmv#contact" class="btn btn-accent">Check DMV Availability</a>
+          <a title="Request DMV photography availability" href="/?location=dmv#contact" class="btn btn-accent">Check DMV Availability</a>
           <a title="View DMV photography pricing" href="/blog/photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
@@ -262,7 +262,7 @@
 <li><a title="Open the Prince George's County portrait locations guide" href="/blog/pg-portrait-locations/">Prince George's County portrait locations</a></li>
 <li><a title="Open the Smithsonian portrait photography guide" href="/blog/smithsonian-portrait-photography/">Smithsonian portrait photography</a></li>
 <li><a title="View the Visuals by Joshua photography portfolio" href="/gallery">Photography portfolio</a></li>
-<li><a title="Contact Joshua Smith about DMV photography" href="/index.html#contact">Request DMV availability</a></li>
+<li><a title="Contact Joshua Smith about DMV photography" href="/#contact">Request DMV availability</a></li>
 </ul>
         </div>
       </div>
@@ -373,36 +373,12 @@
         <h2>Ready to book photography in the DMV?</h2>
         <p>Send the city, service type, and date you have in mind, and I will point you to the fastest next step.</p>
         <div class="cta-actions">
-          <a title="Request DMV photography availability" href="/index.html?location=dmv#contact" class="btn btn-accent">Check DMV Availability</a>
+          <a title="Request DMV photography availability" href="/?location=dmv#contact" class="btn btn-accent">Check DMV Availability</a>
           <a title="View DMV photography pricing" href="/blog/photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -449,7 +425,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>

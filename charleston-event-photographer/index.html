@@ -225,7 +225,7 @@
         <h1 class="hero-title">Charleston Event Photographer</h1>
         <p class="hero-subtitle">Professional coverage for corporate events, nonprofits, parties, and community celebrations across Charleston, SC.</p>
         <div class="hero-actions">
-          <a title="Book Charleston event photography" href="/index.html?service=event&location=charleston#contact" class="btn btn-accent">Book Event Coverage</a>
+          <a title="Book Charleston event photography" href="/?service=event&location=charleston#contact" class="btn btn-accent">Book Event Coverage</a>
           <a title="View event portfolio examples" href="/gallery#events" class="btn">View Events</a>
         </div>
       </div>
@@ -243,7 +243,7 @@
             <li>Clean edits that match your brand</li>
           </ul>
           <div class="service-actions">
-            <a title="Book Charleston event photography" href="/index.html?service=event&location=charleston#contact" class="btn btn-accent">Book Event Coverage</a>
+            <a title="Book Charleston event photography" href="/?service=event&location=charleston#contact" class="btn btn-accent">Book Event Coverage</a>
             <a title="View Charleston event photography pricing" href="/blog/charleston-photography-pricing/" class="btn">View Pricing</a>
           </div>
         </div>
@@ -411,6 +411,9 @@
         <div class="card">
           <ul class="checklist">
             <li><a href="/blog/charleston-juneteenth-event-photography/">Charleston Juneteenth event photography on James Island</a></li>
+            <li><a href="/blog/charleston-event-photography-planning-guide/">How to plan event photography in Charleston</a></li>
+            <li><a href="/blog/charleston-nightlife-party-photography-guide/">Charleston nightlife and party photography guide</a></li>
+            <li><a href="/blog/charleston-student-organization-event-photography-guide/">Photography for student organization events</a></li>
             <li><a href="/blog/charleston-multicultural-student-night-photography/">Charleston multicultural student night photography</a></li>
             <li><a href="/blog/multicultural-student-graduation-night-photography/">Multicultural student graduation night photography</a></li>
             <li><a href="/blog/college-party-event-photography/">College party event photography</a></li>
@@ -428,36 +431,12 @@
         <h2>Ready for Charleston event coverage?</h2>
         <p>Share your event date, venue, and timeline to get a custom quote.</p>
         <div class="cta-actions">
-          <a title="Book Charleston event photography" href="/index.html?service=event&location=charleston#contact" class="btn btn-accent">Get Event Quote</a>
+          <a title="Book Charleston event photography" href="/?service=event&location=charleston#contact" class="btn btn-accent">Get Event Quote</a>
           <a title="View event portfolio examples" href="/gallery#events" class="btn">View Events</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -504,7 +483,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>

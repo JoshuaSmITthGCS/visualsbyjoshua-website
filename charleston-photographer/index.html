@@ -250,7 +250,7 @@
         <h1 class="hero-title">Charleston Photographer for Portraits, Graduations, Headshots, and Events</h1>
         <p class="hero-subtitle">Cinematic, personal photography across downtown Charleston, campus landmarks, waterfront locations, and the wider Lowcountry.</p>
         <div class="hero-actions">
-          <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-accent">Check Availability</a>
+          <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-accent">Check Availability</a>
           <a title="View the Visuals by Joshua photography portfolio" href="/gallery" class="btn">View Portfolio</a>
         </div>
       </div>
@@ -265,7 +265,7 @@
           <p>Charleston has a specific rhythm. Downtown sessions move differently than beach sessions. Graduation portraits near College of Charleston need a different pacing than headshots for a business owner in Mount Pleasant or event coverage in North Charleston. I approach each session with that context in mind so the photos feel connected to the city, not like they could have been shot anywhere.</p>
           <p>If you are still deciding what kind of session you need, start here. This page gives you the broad Charleston overview, then points you to the deeper pages that match your booking. If you already know you need portrait work, event coverage, or a graduation session, I link you directly to those pages below so you can move faster.</p>
           <div class="service-actions">
-            <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-accent">Check Availability</a>
+            <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-accent">Check Availability</a>
             <a title="Compare Charleston photography pricing" href="/blog/charleston-photography-pricing/" class="btn">Compare Pricing</a>
             <a title="View the Visuals by Joshua photography portfolio" href="/gallery" class="btn" aria-label="View the Visuals by Joshua photography portfolio">View Portfolio</a>
           </div>
@@ -302,7 +302,7 @@
 <li><a title="Open the Charleston photography pricing guide" href="/blog/charleston-photography-pricing/">Charleston pricing guide</a></li>
 <li><a title="Open the Charleston graduation photography guide" href="/blog/charleston-graduation-photography/">Charleston graduation guide</a></li>
 <li><a title="View the Visuals by Joshua photography portfolio" href="/gallery">Photography portfolio</a></li>
-<li><a title="Contact Joshua Smith about Charleston photography" href="/index.html#contact">Book a Charleston session</a></li>
+<li><a title="Contact Joshua Smith about Charleston photography" href="/#contact">Book a Charleston session</a></li>
 </ul>
         </div>
       </div>
@@ -483,36 +483,12 @@
         <h2>Ready to book Charleston photography?</h2>
         <p>Send over your date, service type, and preferred neighborhood, and I will point you to the best fit quickly.</p>
         <div class="cta-actions">
-          <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-accent">Check Availability</a>
+          <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-accent">Check Availability</a>
           <a title="View Charleston photography pricing" href="/blog/charleston-photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -559,7 +535,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>

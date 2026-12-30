@@ -244,7 +244,7 @@
         <h1 class="hero-title">Charleston Graduation Photographer</h1>
         <p class="hero-subtitle">Cap and gown portraits at Cistern Yard, Waterfront Park, Rainbow Row, and The Battery for College of Charleston, The Citadel, Charleston Southern, and MUSC graduates.</p>
         <div class="hero-actions">
-          <a title="Book a Charleston graduation session" href="/index.html?service=graduation&location=charleston#contact" class="btn btn-accent">Book Graduation Photos</a>
+          <a title="Book a Charleston graduation session" href="/?service=graduation&location=charleston#contact" class="btn btn-accent">Book Graduation Photos</a>
           <a title="View Charleston graduation pricing" href="/blog/charleston-graduation-photography-prices/" class="btn">See Pricing</a>
         </div>
       </div>
@@ -263,7 +263,7 @@
             <li>Solo, family, and friend group frames in the same booking</li>
           </ul>
           <div class="service-actions">
-            <a title="Book a Charleston graduation session" href="/index.html?service=graduation&location=charleston#contact" class="btn btn-accent">Book Graduation Photos</a>
+            <a title="Book a Charleston graduation session" href="/?service=graduation&location=charleston#contact" class="btn btn-accent">Book Graduation Photos</a>
             <a title="View Charleston photography pricing" href="/blog/charleston-photography-pricing/" class="btn">View Pricing</a>
           </div>
         </div>
@@ -435,36 +435,12 @@
         <h2>Ready to book your Charleston graduation session?</h2>
         <p>Tell me your school, your graduation date, and whether family or friends are joining. I reply within 24 hours.</p>
         <div class="cta-actions">
-          <a title="Book a Charleston graduation session" href="/index.html?service=graduation&location=charleston#contact" class="btn btn-accent">Book Graduation Photos</a>
+          <a title="Book a Charleston graduation session" href="/?service=graduation&location=charleston#contact" class="btn btn-accent">Book Graduation Photos</a>
           <a title="View graduation portfolio examples" href="/gallery#portraits" class="btn">View Portfolio</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -511,7 +487,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>
