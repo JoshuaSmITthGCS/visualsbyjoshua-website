@@ -498,20 +498,20 @@
         fallback.hidden = loaded;
       }
 
-      function watch(frame) {
-        var timer = setTimeout(function() { finish(false); }, 12000);
-        frame.addEventListener('load', function() {
-          clearTimeout(timer);
-          finish(true);
-        });
-      }
+      // The feed reports its height once it is running. A frame's load event
+      // is not enough, because it also fires when the frame was blocked.
+      var timer;
+      window.addEventListener('message', function(e) {
+        if (e.origin !== 'https://embedsocial.com') return;
+        clearTimeout(timer);
+        finish(true);
+      });
 
       // The feed frame is only added once the visitor scrolls near it
       new MutationObserver(function(changes, observer) {
-        var frame = container.querySelector('iframe');
-        if (!frame) return;
+        if (!container.querySelector('iframe')) return;
         observer.disconnect();
-        watch(frame);
+        timer = setTimeout(function() { finish(false); }, 10000);
       }).observe(container, { childList: true });
 
       var script = document.getElementById('EmbedSocialHashtagScript');
