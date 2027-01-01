@@ -54,6 +54,10 @@
       gap: 12px;
     }
 
+    .embed-skeleton[hidden] {
+      display: none;
+    }
+
     .embed-skeleton-tile {
       aspect-ratio: 1;
       border-radius: 10px;
@@ -338,6 +342,8 @@
     </div>
   </nav>
 
+  <a title="Check my availability" href="/?location=charleston#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
+
 
   <!-- Portfolio Hero -->
   <section class="portfolio-hero" id="main">
@@ -450,7 +456,7 @@
           </div>
         </div>
         <p class="embed-fallback" id="embed-fallback" hidden>
-          Still loading? <a href="https://www.instagram.com/visuals_by_joshua" target="_blank" rel="noopener">View the latest posts directly on Instagram</a>.
+          The live feed isn't loading right now. <a href="https://www.instagram.com/visuals_by_joshua" target="_blank" rel="noopener">View the latest posts directly on Instagram</a>.
         </p>
       </div>
       <div class="gallery-related">
@@ -478,19 +484,38 @@
   </script>
 
   <script>
-    // Instagram embed fallback — EmbedSocial replaces the skeleton's
-    // innerHTML once it loads real posts. If that hasn't happened after
-    // a few seconds (slow network, ad blocker, script failure), reveal a
-    // direct link to Instagram instead of leaving a silent loading state.
+    // EmbedSocial adds its feed next to the placeholder tiles and never
+    // removes them, so clear them once the feed has loaded. If it can't load
+    // (slow network, ad blocker), swap them for a direct link to Instagram.
     (function() {
       var container = document.getElementById('embedsocial-hashtag');
       var fallback = document.getElementById('embed-fallback');
       if (!container || !fallback) return;
-      setTimeout(function() {
-        if (container.querySelector('.embed-skeleton')) {
-          fallback.hidden = false;
-        }
-      }, 4000);
+      var skeleton = container.querySelector('.embed-skeleton');
+
+      function finish(loaded) {
+        if (skeleton) skeleton.hidden = true;
+        fallback.hidden = loaded;
+      }
+
+      function watch(frame) {
+        var timer = setTimeout(function() { finish(false); }, 12000);
+        frame.addEventListener('load', function() {
+          clearTimeout(timer);
+          finish(true);
+        });
+      }
+
+      // The feed frame is only added once the visitor scrolls near it
+      new MutationObserver(function(changes, observer) {
+        var frame = container.querySelector('iframe');
+        if (!frame) return;
+        observer.disconnect();
+        watch(frame);
+      }).observe(container, { childList: true });
+
+      var script = document.getElementById('EmbedSocialHashtagScript');
+      if (script) script.addEventListener('error', function() { finish(false); });
     })();
   </script>
 

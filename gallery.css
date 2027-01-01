@@ -106,6 +106,7 @@
 }
 
 .portfolio-category-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.1fr);
   overflow: hidden;
@@ -144,6 +145,18 @@
 .portfolio-category-image-link:hover img,
 .portfolio-category-image-link:focus-visible img {
   transform: scale(1.04);
+}
+
+/* The whole card follows the image link; the buttons sit above it */
+.portfolio-category-image-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.portfolio-category-actions {
+  position: relative;
+  z-index: 1;
 }
 
 .portfolio-category-content {
