@@ -580,6 +580,41 @@
         .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .back-to-top:hover { opacity: 0.85; background: #be976d; }
 
+        /* Booking bar fixed to the bottom of phone screens, as on the homepage */
+        .sticky-cta {
+          display: none;
+        }
+
+        @media (max-width: 767px) {
+          .sticky-cta {
+            display: block;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+            min-height: 48px;
+            padding: 15px 16px calc(15px + env(safe-area-inset-bottom, 0px));
+            background: #1a1a1a;
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-align: center;
+            text-transform: uppercase;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+          }
+
+          .back-to-top {
+            bottom: 72px;
+          }
+
+          body {
+            padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+          }
+        }
+
         /* ========================================
            SCROLL REVEAL
            ======================================== */
@@ -632,6 +667,8 @@
             </button>
         </div>
     </nav>
+
+  <a title="Check my availability" href="/?service=graduation#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
 
     <!-- Article Hero -->
     <section class="article-hero" id="main">
@@ -688,7 +725,7 @@
 
         <p>The DMV runs 20 to 40 percent higher across the board. Higher cost of living, more corporate work, more competition for calendar dates during graduation season.</p>
 
-        <p>My own starting rates sit in the middle of these ranges, reflecting 8 years of experience. Headshots start at $150, portraits start at $175, graduation sessions start at $200, and event coverage runs $250 per hour. <a href="/index.html#services">Current rates are on the services page</a>.</p>
+        <p>My own starting rates sit in the middle of these ranges, reflecting 8 years of experience. Headshots start at $150, portraits start at $175, graduation sessions start at $200, and event coverage runs $250 per hour. <a href="/#services">Current rates are on the services page</a>.</p>
 
         <h2 id="what-moves-the-price" class="reveal">What moves the price</h2>
 
@@ -705,7 +742,7 @@
         <p>Adds $300 to $800 for a full day. Necessary for weddings and large events where you cannot be in two rooms at once.</p>
 
         <h3 id="travel">Travel</h3>
-        <p>Most photographers include a service radius and charge past it. Mine covers downtown Charleston, Mount Pleasant, North Charleston, James Island, Johns Island, Daniel Island, Sullivan's Island, Isle of Palms, Folly Beach, and Summerville. Beyond that adds a travel fee.</p>
+        <p>Most photographers include a service radius and charge past it. Mine covers downtown Charleston, Mount Pleasant, North Charleston, James Island, Johns Island, Daniel Island, Sullivan's Island, Isle of Palms, Folly Beach, and Summerville. Travel beyond 30 miles from Charleston adds a mileage charge.</p>
 
         <h3 id="permits-and-venue-fees">Permits and venue fees</h3>
         <p>Angel Oak, Boone Hall, and several DMV locations require paid photo permits. That cost passes to the client and it should be stated up front, not buried.</p>
@@ -743,7 +780,7 @@
             <p>A date held without money is not held.</p>
         </blockquote>
 
-        <p>For the work behind the price, see <a href="/blog/charleston-graduation-photo-locations/">12 Charleston Graduation Photo Locations</a> and <a href="/blog/lightroom-black-skin-tones-workflow/">How I Deliver a Gallery in Seven Days</a>.</p>
+        <p>For the work behind the price, see <a href="/blog/charleston-graduation-photo-locations/">12 Charleston Graduation Photo Locations</a> and <a href="/blog/lightroom-black-skin-tones-workflow/">My Lightroom Workflow for Black Skin Tones</a>.</p>
 
         <h2 id="faq" class="reveal">FAQ</h2>
 
@@ -779,7 +816,7 @@
             <li><a href="https://www.charlestoncvb.com" target="_blank" rel="noopener noreferrer">Explore Charleston visitor guide</a></li>
         </ul>
 
-        <p><em>Joshua Smith books graduation sessions across Charleston and the DMV as <a href="https://visualsbyjoshua.com" target="_blank" rel="noopener noreferrer">Visuals by Joshua</a>. See sample galleries at <a href="/gallery">the portfolio</a> or <a href="/index.html#contact">request a quote</a>.</em></p>
+        <p><em>Joshua Smith books graduation sessions across Charleston and the DMV as <a href="https://visualsbyjoshua.com" target="_blank" rel="noopener noreferrer">Visuals by Joshua</a>. See sample galleries at <a href="/gallery">the portfolio</a> or <a href="/#contact">request a quote</a>.</em></p>
 
     </article>
 
@@ -789,7 +826,7 @@
             <h2>Need photography in Charleston or the DMV?</h2>
             <p>Send your graduation date, school, and location ideas to get a real quote.</p>
             <div class="cta-buttons">
-                <a href="/index.html#contact" class="btn btn-primary">Check Availability</a>
+                <a href="/#contact" class="btn btn-primary">Check Availability</a>
             </div>
         </div>
     </section>

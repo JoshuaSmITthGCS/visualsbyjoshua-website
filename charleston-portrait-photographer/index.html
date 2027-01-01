@@ -220,6 +220,8 @@
     </div>
   </nav>
 
+  <a title="Check my availability" href="/?service=portrait&amp;location=charleston#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
+
 
   <main>
     <section class="hero" id="main">
@@ -234,7 +236,7 @@
         <h1 class="hero-title">Charleston Portrait Photographer</h1>
         <p class="hero-subtitle">Natural light portraits for seniors, families, couples, and professionals across Charleston, SC.</p>
         <div class="hero-actions">
-          <a title="Book a Charleston portrait session" href="/index.html?service=portrait&location=charleston#contact" class="btn btn-accent">Book Portraits</a>
+          <a title="Book a Charleston portrait session" href="/?service=portrait&location=charleston#contact" class="btn btn-accent">Book Portraits</a>
           <a title="View portrait portfolio examples" href="/gallery#portraits" class="btn">View Portraits</a>
         </div>
       </div>
@@ -252,7 +254,7 @@
             <li>Fast delivery with easy online galleries</li>
           </ul>
           <div class="service-actions">
-            <a title="Book a Charleston portrait session" href="/index.html?service=portrait&location=charleston#contact" class="btn btn-accent">Book Portraits</a>
+            <a title="Book a Charleston portrait session" href="/?service=portrait&location=charleston#contact" class="btn btn-accent">Book Portraits</a>
             <a title="View Charleston photography pricing" href="/blog/charleston-photography-pricing/" class="btn">View Pricing</a>
           </div>
         </div>
@@ -322,7 +324,7 @@
             <li>High resolution downloads</li>
             <li>Print options in your private gallery</li>
           </ul>
-          <p class="card-note">Galleries arrive within 7 days. Headshots arrive within 48 hours.</p>
+          <p class="card-note">Galleries arrive within 1-2 weeks. Headshots arrive within 48 hours.</p>
         </div>
       </div>
     </section>
@@ -336,7 +338,7 @@
             <li><strong>Plan.</strong> We settle the location, the time, and what the images are for. I send a timing plan and styling notes before the day.</li>
             <li><strong>Shoot.</strong> 45 to 90 minutes, directed the whole way. You will not be left to invent poses.</li>
             <li><strong>Edit.</strong> I cull to the strongest frames and retouch every one that gets delivered, rather than handing over everything and calling it choice.</li>
-            <li><strong>Deliver.</strong> A private online gallery with high resolution downloads and print options, inside 7 days.</li>
+            <li><strong>Deliver.</strong> A private online gallery with high resolution downloads and print options, within 1-2 weeks.</li>
           </ul>
         </div>
         <div class="card">
@@ -393,7 +395,7 @@
           </div>
           <div class="faq-item">
             <h3>How soon will I receive my gallery?</h3>
-            <p>Portrait galleries are delivered within 7 days. Headshots are delivered within 48 hours. Rush delivery is available on request when you have a print or submission deadline.</p>
+            <p>Portrait galleries are delivered within 1-2 weeks. Headshots are delivered within 48 hours. Rush delivery is available on request when you have a print or submission deadline.</p>
           </div>
           <div class="faq-item">
             <h3>Do you help with posing if I am not comfortable on camera?</h3>
@@ -418,6 +420,9 @@
             <li><a href="/charleston-graduation-photographer/">Charleston graduation photography</a></li>
             <li><a href="/blog/charleston-senior-portrait-guide/">Charleston senior portrait guide</a></li>
             <li><a href="/blog/charleston-headshot-guide/">Charleston headshot guide</a></li>
+            <li><a href="/blog/charleston-headshot-pricing/">Charleston headshot prices</a></li>
+            <li><a href="/blog/charleston-brand-photography-guide/">Charleston brand photography guide</a></li>
+            <li><a href="/blog/charleston-seasonal-photo-session-guide/">Best seasons for a Charleston photo session</a></li>
             <li><a href="/blog/best-photo-spots-charleston-sc/">Best photo spots in Charleston</a></li>
             <li><a href="/blog/best-time-of-day-for-photos-charleston/">Best time of day for photos in Charleston</a></li>
             <li><a href="/blog/charleston-spring-graduation-portrait-session/">Charleston spring graduation portraits</a></li>
@@ -438,36 +443,12 @@
         <h2>Ready for your Charleston portrait session?</h2>
         <p>Share your vision and preferred dates and I will get back to you within 24 hours.</p>
         <div class="cta-actions">
-          <a title="Book a Charleston portrait session" href="/index.html?service=portrait&location=charleston#contact" class="btn btn-accent">Book Portraits</a>
+          <a title="Book a Charleston portrait session" href="/?service=portrait&location=charleston#contact" class="btn btn-accent">Book Portraits</a>
           <a title="View portrait portfolio examples" href="/gallery#portraits" class="btn">View Portfolio</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -514,7 +495,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>

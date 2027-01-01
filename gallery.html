@@ -54,6 +54,10 @@
       gap: 12px;
     }
 
+    .embed-skeleton[hidden] {
+      display: none;
+    }
+
     .embed-skeleton-tile {
       aspect-ratio: 1;
       border-radius: 10px;
@@ -338,6 +342,8 @@
     </div>
   </nav>
 
+  <a title="Check my availability" href="/?location=charleston#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
+
 
   <!-- Portfolio Hero -->
   <section class="portfolio-hero" id="main">
@@ -347,7 +353,7 @@
       <h1 class="portfolio-title">Photography Portfolio</h1>
       <p class="portfolio-subtitle">A live Instagram portfolio of portrait, event, graduation, couples, concert, and headshot photography with a Charleston-first focus.</p>
       <div class="portfolio-hero-actions">
-        <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
+        <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
         <a title="View Charleston photography pricing" href="/blog/charleston-photography-pricing/" class="btn btn-secondary">View Pricing</a>
         <a title="View Charleston photography services" href="/charleston-photographer/" class="btn btn-secondary">Charleston Services</a>
       </div>
@@ -373,7 +379,7 @@
               <p>Individual sessions with guided posing, clean edits, and Charleston location planning.</p>
               <div class="portfolio-category-actions">
                 <a title="View Charleston portrait photography services" href="/charleston-portrait-photographer/" class="btn btn-secondary">View Portraits</a>
-                <a title="Book a Charleston portrait session" href="/index.html?service=portrait&amp;location=charleston#contact" class="btn btn-primary">Book Portraits</a>
+                <a title="Book a Charleston portrait session" href="/?service=portrait&amp;location=charleston#contact" class="btn btn-primary">Book Portraits</a>
               </div>
             </div>
           </article>
@@ -388,7 +394,7 @@
               <div class="portfolio-category-actions">
                 <a title="View Charleston graduation photography portfolio" href="/charleston-graduation-photographer/" class="btn btn-secondary">View Grad Work</a>
                 <a title="Read the Charleston graduation photography guide" href="/blog/charleston-graduation-photography/" class="btn btn-secondary">Grad Guide</a>
-                <a title="Book Charleston graduation photos" href="/index.html?service=graduation&amp;location=charleston#contact" class="btn btn-primary">Book Grad Photos</a>
+                <a title="Book Charleston graduation photos" href="/?service=graduation&amp;location=charleston#contact" class="btn btn-primary">Book Grad Photos</a>
               </div>
             </div>
           </article>
@@ -402,7 +408,7 @@
               <p>Coverage that captures the room, the people, and the moments you need to share.</p>
               <div class="portfolio-category-actions">
                 <a title="View Charleston event photography services" href="/charleston-event-photographer/" class="btn btn-secondary">View Events</a>
-                <a title="Book Charleston event photography" href="/index.html?service=event&amp;location=charleston#contact" class="btn btn-primary">Book Events</a>
+                <a title="Book Charleston event photography" href="/?service=event&amp;location=charleston#contact" class="btn btn-primary">Book Events</a>
               </div>
             </div>
           </article>
@@ -416,7 +422,7 @@
               <p>Editorial-feeling sessions for anniversaries, engagements, birthdays, and creative concepts.</p>
               <div class="portfolio-category-actions">
                 <a title="See a Charleston anniversary photography session" href="/blog/anniversary-photography-downtown-charleston/" class="btn btn-secondary">See Session</a>
-                <a title="Book a Charleston couples photography session" href="/index.html?service=couples&amp;location=charleston#contact" class="btn btn-primary">Book Couples</a>
+                <a title="Book a Charleston couples photography session" href="/?service=couples&amp;location=charleston#contact" class="btn btn-primary">Book Couples</a>
               </div>
             </div>
           </article>
@@ -429,7 +435,7 @@
           <p>Send your date and session type while the examples are fresh. Charleston requests are routed first, and the booking form takes under a minute.</p>
         </div>
         <div class="gallery-booking-actions">
-          <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-primary">Check Availability</a>
+          <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-primary">Check Availability</a>
           <a title="Call or text Joshua Smith about photography" href="tel:+12403608465" class="btn btn-ghost">Call or Text</a>
         </div>
       </div>
@@ -450,14 +456,14 @@
           </div>
         </div>
         <p class="embed-fallback" id="embed-fallback" hidden>
-          Still loading? <a href="https://www.instagram.com/visuals_by_joshua" target="_blank" rel="noopener">View the latest posts directly on Instagram</a>.
+          The live feed isn't loading right now. <a href="https://www.instagram.com/visuals_by_joshua" target="_blank" rel="noopener">View the latest posts directly on Instagram</a>.
         </p>
       </div>
       <div class="gallery-related">
         <p>Looking for something specific? Start with the <a href="/charleston-portrait-photographer/">Charleston portrait</a>, <a href="/charleston-event-photographer/">Charleston event</a>, or <a href="/charleston-photographer/">Charleston photographer</a> pages. The <a href="/dmv-photographer/">DMV photographer</a> page remains available for secondary service-area requests.</p>
         <div class="gallery-related-actions">
-          <a title="Book a Charleston photography session" href="/index.html?location=charleston#contact" class="btn btn-primary">Book a Charleston Session</a>
-          <a title="Request DMV photography availability" href="/index.html?location=dmv#contact" class="btn btn-secondary">Request DMV Availability</a>
+          <a title="Book a Charleston photography session" href="/?location=charleston#contact" class="btn btn-primary">Book a Charleston Session</a>
+          <a title="Request DMV photography availability" href="/?location=dmv#contact" class="btn btn-secondary">Request DMV Availability</a>
         </div>
       </div>
     </div>
@@ -478,19 +484,38 @@
   </script>
 
   <script>
-    // Instagram embed fallback — EmbedSocial replaces the skeleton's
-    // innerHTML once it loads real posts. If that hasn't happened after
-    // a few seconds (slow network, ad blocker, script failure), reveal a
-    // direct link to Instagram instead of leaving a silent loading state.
+    // EmbedSocial adds its feed next to the placeholder tiles and never
+    // removes them, so clear them once the feed has loaded. If it can't load
+    // (slow network, ad blocker), swap them for a direct link to Instagram.
     (function() {
       var container = document.getElementById('embedsocial-hashtag');
       var fallback = document.getElementById('embed-fallback');
       if (!container || !fallback) return;
-      setTimeout(function() {
-        if (container.querySelector('.embed-skeleton')) {
-          fallback.hidden = false;
-        }
-      }, 4000);
+      var skeleton = container.querySelector('.embed-skeleton');
+
+      function finish(loaded) {
+        if (skeleton) skeleton.hidden = true;
+        fallback.hidden = loaded;
+      }
+
+      // The feed reports its height once it is running. A frame's load event
+      // is not enough, because it also fires when the frame was blocked.
+      var timer;
+      window.addEventListener('message', function(e) {
+        if (e.origin !== 'https://embedsocial.com') return;
+        clearTimeout(timer);
+        finish(true);
+      });
+
+      // The feed frame is only added once the visitor scrolls near it
+      new MutationObserver(function(changes, observer) {
+        if (!container.querySelector('iframe')) return;
+        observer.disconnect();
+        timer = setTimeout(function() { finish(false); }, 10000);
+      }).observe(container, { childList: true });
+
+      var script = document.getElementById('EmbedSocialHashtagScript');
+      if (script) script.addEventListener('error', function() { finish(false); });
     })();
   </script>
 

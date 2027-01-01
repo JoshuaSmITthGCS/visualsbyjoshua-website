@@ -209,8 +209,6 @@
 </head>
 <body class="thankyou-page">
   <a title="Skip directly to the main page content" class="skip-link" href="#main">Skip to content</a>
-
-    <a title="Skip directly to the main page content" class="skip-link" href="#main">Skip to content</a>
   <nav class="nav">
     <div class="nav-container">
       <a href="/" class="nav-logo">Visuals by Joshua</a>
@@ -276,7 +274,7 @@
 
   <footer class="thankyou-footer">
     <div class="container footer-content">
-      <a title="Open Visuals by Joshua" href="/index.html" class="footer-logo">
+      <a title="Open Visuals by Joshua" href="/" class="footer-logo">
         <img src="/Logo.webp" alt="Visuals by Joshua logo" width="575" height="471" loading="lazy" decoding="async">
         <span class="footer-logo-text">Visuals by Joshua</span>
       </a>
@@ -289,25 +287,6 @@
     </div>
   </footer>
 
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      hamburger.addEventListener('click', function() {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        hamburger.setAttribute('aria-expanded', navMenu.classList.contains('active') ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(link) {
-        link.addEventListener('click', function() {
-          hamburger.classList.remove('active');
-          navMenu.classList.remove('active');
-          hamburger.setAttribute('aria-expanded', 'false');
-        });
-      });
-    })();
-  </script>
   <script src="/scripts.js"></script>
 </body>
 </html>

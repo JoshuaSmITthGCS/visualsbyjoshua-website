@@ -571,6 +571,41 @@
         .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .back-to-top:hover { opacity: 0.85; background: #be976d; }
 
+        /* Booking bar fixed to the bottom of phone screens, as on the homepage */
+        .sticky-cta {
+          display: none;
+        }
+
+        @media (max-width: 767px) {
+          .sticky-cta {
+            display: block;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+            min-height: 48px;
+            padding: 15px 16px calc(15px + env(safe-area-inset-bottom, 0px));
+            background: #1a1a1a;
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-align: center;
+            text-transform: uppercase;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+          }
+
+          .back-to-top {
+            bottom: 72px;
+          }
+
+          body {
+            padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+          }
+        }
+
         /* ========================================
            SCROLL REVEAL
            ======================================== */
@@ -607,6 +642,8 @@
             </button>
         </div>
     </nav>
+
+  <a title="Check my availability" href="/#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
 
     <!-- Article Hero -->
     <section class="article-hero" id="main">
@@ -651,14 +688,14 @@
 
         <p>Here is a full breakdown of what you can expect to pay for <strong>portraits, events, and headshots</strong> across the region.</p>
 
-        <p>I am now Charleston-first for regular bookings, so if you found this guide while comparing rates, start with my <a title="Open the Charleston photography pricing guide" href="/blog/charleston-photography-pricing/">Charleston photography pricing guide</a> or <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact">check Charleston availability</a>. DMV work is still available by request when the date and project fit.</p>
+        <p>I am now Charleston-first for regular bookings, so if you found this guide while comparing rates, start with my <a title="Open the Charleston photography pricing guide" href="/blog/charleston-photography-pricing/">Charleston photography pricing guide</a> or <a title="Check Charleston photography availability" href="/?location=charleston#contact">check Charleston availability</a>. DMV work is still available by request when the date and project fit.</p>
 
         <div class="toc-box reveal" style="text-align: left;">
             <h3 style="margin-top: 0;">Need a real quote instead of another estimate?</h3>
             <p style="margin-bottom: 1.5rem;">Send the date, service type, location, and timing. Charleston bookings get priority availability, and DMV sessions are available by request when the route and schedule line up.</p>
             <div class="cta-buttons" style="justify-content: flex-start;">
-                <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
-                <a title="Request DMV photography availability" href="/index.html?location=dmv#contact" class="btn btn-secondary">Request DMV Quote</a>
+                <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
+                <a title="Request DMV photography availability" href="/?location=dmv#contact" class="btn btn-secondary">Request DMV Quote</a>
                 <a title="Open the Charleston photography pricing guide" href="/blog/charleston-photography-pricing/" class="btn btn-secondary">Charleston Pricing</a>
             </div>
         </div>
@@ -792,7 +829,7 @@
         <p>These ranges line up with national data too. The <a title="Bureau of Labor Statistics photographer wage data" href="https://www.bls.gov/ooh/entertainment-and-sports/photographers.htm" target="_blank" rel="noopener">Bureau of Labor Statistics</a> shows freelance photography income varies widely by market and specialty, which is exactly why a flat national number rarely matches what you will actually pay in the DMV.</p>
 
         <h3>2. Photographer Experience Level</h3>
-        <p>This is general DMV market data across photographers of all experience levels, not my own rate card &mdash; my current DMV and Charleston packages are listed above and on the <a href="/index.html#services">services page</a>.</p>
+        <p>This is general DMV market data across photographers of all experience levels, not my own rate card &mdash; my current DMV and Charleston packages are listed above and on the <a href="/#services">services page</a>.</p>
         <ul>
             <li><strong>Beginners (0-2 years):</strong> $75-$150/hour</li>
             <li><strong>Intermediate (2-5 years):</strong> $150-$250/hour</li>
@@ -904,7 +941,7 @@
             <h2>Comparing prices because you might book soon?</h2>
             <p>Use the pricing ranges here to sanity-check your budget, then look at real galleries and send the date if you want a quote that matches your session.</p>
             <div class="cta-buttons">
-                <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
+                <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
                 <a title="Open the Charleston photography pricing guide" href="/blog/charleston-photography-pricing/" class="btn btn-ghost">Charleston Pricing</a>
             </div>
             <p style="margin-top: 2rem; margin-bottom: 0;">Related services: <a title="View Charleston portrait photography services" href="/charleston-portrait-photographer/">Portraits</a> &middot; <a title="View Charleston event photography services" href="/charleston-event-photographer/">Events</a> &middot; <a title="Read Charleston graduation photography guide" href="/blog/charleston-graduation-photography/">Graduation</a> &middot; <a title="Read Charleston headshot pricing guide" href="/blog/charleston-headshot-guide/">Headshots</a> &middot; <a title="Read Charleston family photo locations guide" href="/blog/charleston-family-photo-locations/">Family Sessions</a></p>
@@ -917,8 +954,8 @@
             <h2>Get Transparent Pricing for Charleston or DMV Photography</h2>
             <p>No hidden fees. No surprises. Charleston portrait, graduation, and event bookings are the main focus, with DMV sessions available by request for the right date and project.</p>
             <div class="cta-buttons">
-                <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
-                <a title="Request DMV photography availability" href="/index.html?location=dmv#contact" class="btn btn-ghost">Request DMV Availability</a>
+                <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-primary">Check Charleston Availability</a>
+                <a title="Request DMV photography availability" href="/?location=dmv#contact" class="btn btn-ghost">Request DMV Availability</a>
                 <a title="View photography portfolio examples" href="/gallery" class="btn btn-ghost">View Portfolio Examples</a>
             </div>
         </div>

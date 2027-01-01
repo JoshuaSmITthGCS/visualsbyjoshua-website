@@ -91,6 +91,8 @@
     </div>
   </nav>
 
+  <a title="Check my availability" href="/?service=event&amp;location=dmv#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
+
 
   <main>
     <section class="hero" id="main">
@@ -105,7 +107,7 @@
         <h1 class="hero-title">DMV Event Photographer</h1>
         <p class="hero-subtitle">Professional event coverage for corporate, nonprofit, and brand events across DC, Maryland, and Virginia.</p>
         <div class="hero-actions">
-          <a title="Request DMV event photography availability" href="/index.html?location=dmv#contact" class="btn btn-accent">Check Availability</a>
+          <a title="Request DMV event photography availability" href="/?service=event&location=dmv#contact" class="btn btn-accent">Check Availability</a>
           <a title="View DMV photography pricing" href="/blog/photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
@@ -156,7 +158,7 @@
           <h3>Delivery and turnaround</h3>
           <ul class="checklist">
             <li>Highlights in 24 to 48 hours on request</li>
-            <li>Full gallery delivery within 7 to 14 days</li>
+            <li>Full gallery delivery within 7 to 14 days, or right away for nightlife</li>
             <li>Optimized images for social and web use</li>
             <li>Prints available in the online gallery</li>
           </ul>
@@ -230,36 +232,12 @@
         <h2>Ready for DMV event coverage?</h2>
         <p>Send your event date and details for a custom quote.</p>
         <div class="cta-actions">
-          <a title="Request DMV event photography availability" href="/index.html?location=dmv#contact" class="btn btn-accent">Check Availability</a>
+          <a title="Request DMV event photography availability" href="/?service=event&location=dmv#contact" class="btn btn-accent">Check Availability</a>
           <a title="View DMV photography pricing" href="/blog/photography-pricing/" class="btn">View Pricing</a>
         </div>
       </div>
     </section>
   </main>
-
-  <script>
-    (function() {
-      var hamburger = document.querySelector('.hamburger');
-      var navMenu = document.querySelector('.nav-menu');
-      if (!hamburger || !navMenu) return;
-      function close() {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-      hamburger.addEventListener('click', function() {
-        var open = navMenu.classList.toggle('active');
-        hamburger.classList.toggle('active', open);
-        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      navMenu.querySelectorAll('.nav-link').forEach(function(l) {
-        l.addEventListener('click', close);
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
-      });
-    })();
-  </script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -306,7 +284,6 @@
     </div>
   </footer>
 
-  <script src="./scripts.js"></script>
   <script src="/scripts.js"></script>
 </body>
 </html>

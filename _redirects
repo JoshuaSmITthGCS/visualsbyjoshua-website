@@ -4,6 +4,13 @@
 # which is what makes the _private blocks effective on a drag-and-drop deploy.
 
 # ---------------------------------------------------------------------------
+# The Netlify address served a full second copy of the site. Send visitors and
+# search engines to the real domain. Deploy previews use other hostnames, so
+# they keep working.
+# ---------------------------------------------------------------------------
+https://joshsmithphotography.netlify.app/*  https://visualsbyjoshua.com/:splat  301!
+
+# ---------------------------------------------------------------------------
 # Internal working material must never be served.
 # _private/ holds audit documents, build scripts, unpublished client originals,
 # and Lightroom exports. Without the force flag Netlify would serve the files
@@ -30,6 +37,15 @@
 /skills-lock.json      /404.html   404!
 /photography-blog-instructions.md  /404.html  404!
 
+# Design notes and one-off build scripts kept at the repo root.
+/DESIGN.md             /404.html   404!
+/BLOG_REDESIGN_NOTES.md  /404.html  404!
+/design-verification.md  /404.html  404!
+/add-missing-sections.js /404.html  404!
+/fix-css-paths.js      /404.html   404!
+/fix-image-cropping.js /404.html   404!
+/update-all-pages.js   /404.html   404!
+
 # ---------------------------------------------------------------------------
 # Retired URLs.
 # ---------------------------------------------------------------------------
@@ -40,3 +56,11 @@
 
 # Legacy extension form of the gallery page; canonical is /gallery.
 /gallery.html          /gallery        301!
+
+# Superseded copy of the gallery page.
+/portfolio.html        /gallery        301!
+/portfolio             /gallery        301!
+
+# Old homepage, live until December 2026 with out-of-date prices.
+/index-old-backup.html /               301!
+/index-old-backup      /               301!

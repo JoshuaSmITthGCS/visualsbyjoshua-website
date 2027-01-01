@@ -88,7 +88,7 @@
       ]
     }
     </script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you require a deposit to book?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most sessions need a deposit to hold the date, with the balance due before or on the day of the shoot. I'll confirm the exact amount when I send your quote."}}, {"@type": "Question", "name": "Is travel included in the starting rate?", "acceptedAnswer": {"@type": "Answer", "text": "Travel within Charleston is included. Sessions on the barrier islands, out-of-county locations, or in the DMV area may include a travel fee, which I'll spell out in your quote."}}, {"@type": "Question", "name": "How long does it take to get my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Headshots deliver in 48 hours. Portrait, graduation, and couples sessions typically deliver within one to two weeks. Event coverage timelines depend on volume and are confirmed at booking."}}, {"@type": "Question", "name": "Can I add extra time or locations to my session?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Extra time, additional locations, or extra outfit changes can be added for an additional fee. Let me know what you want when you book so I can build it into the timeline."}}, {"@type": "Question", "name": "Do you offer package discounts for multiple sessions?", "acceptedAnswer": {"@type": "Answer", "text": "I do, especially for recurring work like brand content, ongoing event coverage, or multiple family members booking around the same date. Ask when you reach out and I'll put a custom rate together."}}, {"@type": "Question", "name": "What forms of payment do you accept?", "acceptedAnswer": {"@type": "Answer", "text": "I accept card payments and standard digital transfers. Payment details are included with your invoice once your session is confirmed."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you require a deposit to book?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most sessions need a deposit to hold the date, with the balance due before or on the day of the shoot. I'll confirm the exact amount when I send your quote."}}, {"@type": "Question", "name": "Is travel included in the starting rate?", "acceptedAnswer": {"@type": "Answer", "text": "Travel within 30 miles of Charleston or Bowie, MD is included. Beyond that I charge for mileage, which I'll spell out in your quote."}}, {"@type": "Question", "name": "How long does it take to get my photos?", "acceptedAnswer": {"@type": "Answer", "text": "Headshots deliver in 48 hours. Portrait, graduation, and couples sessions typically deliver within one to two weeks. Event coverage timelines depend on volume and are confirmed at booking."}}, {"@type": "Question", "name": "Can I add extra time or locations to my session?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Extra time, additional locations, or extra outfit changes can be added for an additional fee. Let me know what you want when you book so I can build it into the timeline."}}, {"@type": "Question", "name": "Do you offer package discounts for multiple sessions?", "acceptedAnswer": {"@type": "Answer", "text": "I do, especially for recurring work like brand content, ongoing event coverage, or multiple family members booking around the same date. Ask when you reach out and I'll put a custom rate together."}}, {"@type": "Question", "name": "What forms of payment do you accept?", "acceptedAnswer": {"@type": "Answer", "text": "I accept card payments and standard digital transfers. Payment details are included with your invoice once your session is confirmed."}}]}</script>
 
     <script src="/analytics.js" defer></script>
 
@@ -571,6 +571,41 @@
         .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .back-to-top:hover { opacity: 0.85; background: #be976d; }
 
+        /* Booking bar fixed to the bottom of phone screens, as on the homepage */
+        .sticky-cta {
+          display: none;
+        }
+
+        @media (max-width: 767px) {
+          .sticky-cta {
+            display: block;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+            min-height: 48px;
+            padding: 15px 16px calc(15px + env(safe-area-inset-bottom, 0px));
+            background: #1a1a1a;
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-align: center;
+            text-transform: uppercase;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+          }
+
+          .back-to-top {
+            bottom: 72px;
+          }
+
+          body {
+            padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+          }
+        }
+
         /* ========================================
            SCROLL REVEAL
            ======================================== */
@@ -607,6 +642,8 @@
             </button>
         </div>
     </nav>
+
+  <a title="Check my availability" href="/?location=charleston#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
 
     <!-- Article Hero -->
     <section class="article-hero" id="main">
@@ -711,9 +748,9 @@
         <h2 class="reveal">Know the Type of Session You Need?</h2>
         <p>Send the service type, date, location idea, and delivery needs. I'll reply with the best package or a custom quote.</p>
         <div class="cta-buttons">
-            <a title="Check availability for Charleston event photography" href="/index.html?service=event&amp;location=charleston#contact" class="btn btn-primary">Check Event Availability</a>
-            <a title="Book Charleston portrait photography" href="/index.html?service=portrait&amp;location=charleston#contact" class="btn btn-secondary">Book Portraits</a>
-            <a title="Book Charleston graduation photography" href="/index.html?service=graduation&amp;location=charleston#contact" class="btn btn-secondary">Book Graduation</a>
+            <a title="Check availability for Charleston event photography" href="/?service=event&amp;location=charleston#contact" class="btn btn-primary">Check Event Availability</a>
+            <a title="Book Charleston portrait photography" href="/?service=portrait&amp;location=charleston#contact" class="btn btn-secondary">Book Portraits</a>
+            <a title="Book Charleston graduation photography" href="/?service=graduation&amp;location=charleston#contact" class="btn btn-secondary">Book Graduation</a>
         </div>
 
         <h2 id="what-can-change-the-final-quote" class="reveal">What Can Change the Final Quote?</h2>
@@ -734,7 +771,7 @@
         </details>
         <details class="faq-item">
             <summary>Is travel included in the starting rate?</summary>
-            <p>Travel within Charleston is included. Sessions on the barrier islands, out-of-county locations, or in the DMV area may include a travel fee, which I'll spell out in your quote.</p>
+            <p>Travel within 30 miles of Charleston or Bowie, MD is included. Beyond that I charge for mileage, which I'll spell out in your quote.</p>
         </details>
         <details class="faq-item">
             <summary>How long does it take to get my photos?</summary>
@@ -761,7 +798,7 @@
             <h2>Ready to Price Your Charleston Session?</h2>
             <p>Send the session type, date, location idea, and delivery needs. I'll reply with the best package or a custom quote.</p>
             <div class="cta-buttons">
-                <a title="Check Charleston photography availability" href="/index.html?location=charleston#contact" class="btn btn-primary">Check Availability</a>
+                <a title="Check Charleston photography availability" href="/?location=charleston#contact" class="btn btn-primary">Check Availability</a>
                 <a title="View the Visuals by Joshua photography portfolio" href="/gallery" class="btn btn-ghost" aria-label="View the Visuals by Joshua photography portfolio">View Portfolio</a>
             </div>
         </div>

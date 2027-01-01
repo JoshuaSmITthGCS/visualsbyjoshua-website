@@ -581,6 +581,41 @@
         .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .back-to-top:hover { opacity: 0.85; background: #be976d; }
 
+        /* Booking bar fixed to the bottom of phone screens, as on the homepage */
+        .sticky-cta {
+          display: none;
+        }
+
+        @media (max-width: 767px) {
+          .sticky-cta {
+            display: block;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 999;
+            min-height: 48px;
+            padding: 15px 16px calc(15px + env(safe-area-inset-bottom, 0px));
+            background: #1a1a1a;
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-align: center;
+            text-transform: uppercase;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+          }
+
+          .back-to-top {
+            bottom: 72px;
+          }
+
+          body {
+            padding-bottom: calc(50px + env(safe-area-inset-bottom, 0px));
+          }
+        }
+
         /* ========================================
            SCROLL REVEAL
            ======================================== */
@@ -692,6 +727,8 @@
             </button>
         </div>
     </nav>
+
+  <a title="Check my availability" href="/?service=headshots&amp;location=charleston#contact" class="sticky-cta" data-cta-location="sticky-mobile">Check My Availability</a>
 
     <!-- Article Hero -->
     <section class="article-hero" id="main">
@@ -884,7 +921,7 @@
             <h2>Ready to Plan Your Charleston Session?</h2>
             <p>Send your session type, date, location idea, and delivery needs. I'll reply with the best package or a custom plan.</p>
             <div class="cta-buttons">
-                <a title="Contact Joshua Smith about Charleston photography" href="/index.html#contact" class="btn btn-primary">Check Availability</a>
+                <a title="Contact Joshua Smith about Charleston photography" href="/#contact" class="btn btn-primary">Check Availability</a>
                 <a title="View Visuals by Joshua portfolio" href="/gallery" class="btn btn-ghost" aria-label="View Visuals by Joshua portfolio">View Portfolio</a>
             </div>
         </div>
